@@ -1,0 +1,384 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #0b0f19; /* Dipergelap sedikit agar kontras teks lebih nyaman */
+  color: #e2e8f0; /* Teks dibuat sedikit lebih terang dari sebelumnya agar tidak capek dibaca */
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: "TirraStatic", sans-serif;
+  line-height: 1.2;
+}
+
+section:not(#home, #bukutamu) {
+  padding: 80px 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+section h2 {
+  color: #38bdf8; /* Menggunakan sky blue yang lebih teduh daripada cyan neon */
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(11, 15, 25, 0.85); /* Menyesuaikan bg body baru */
+  border-bottom: 1px solid #1e293b;
+  backdrop-filter: blur(12px);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: #38bdf8;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #94a3b8; /* Warna default menu lebih redup agar fokus ke konten */
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #38bdf8;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+#home {
+  text-align: center;
+  background: linear-gradient(to bottom, #1e293b, #0b0f19);
+  padding: 120px 20px;
+  border-radius: 15px;
+}
+
+#home h2 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+#home p {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  font-size: 1.15rem;
+  color: #94a3b8;
+}
+
+#home a {
+  display: inline-block;
+  padding: 14px 32px;
+  text-decoration: none;
+  background: #0284c7; /* Biru yang lebih solid dan nyaman di mata */
+  color: white;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+}
+
+#home a:hover {
+  background: #0369a1;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+}
+
+#about {
+  padding: 100px 20px;
+}
+
+#about p {
+  max-width: 1000px;
+  margin: auto auto 20px;
+  text-align: justify;
+  text-indent: 2em;
+}
+
+#profile {
+  padding: 100px 20px;
+}
+
+.profile-container {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.profile-photo {
+  margin-bottom: 25px;
+}
+
+#profile img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+#profile h3 {
+  color: #38bdf8;
+  margin: 20px 0;
+}
+
+#profile p {
+  text-align: justify;
+  text-indent: 2em;
+  margin-bottom: 15px;
+}
+
+#gallery ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+#gallery figure {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+#gallery figure:hover {
+  transform: translateY(-5px);
+}
+
+#gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.foto-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1e293b;
+  transition: 0.4s;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.foto-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.foto-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.foto-card:hover img {
+  transform: scale(1.05);
+}
+
+.caption1 {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #38bdf8;
+  color: #0b0f19;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.foto-card figcaption {
+  padding: 20px;
+}
+
+.foto-card h4 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+#video {
+  padding: 100px 20px;
+}
+
+#video ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+}
+
+#video figure {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+#video figure:hover {
+  transform: translateY(-5px);
+}
+
+#video video {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+#video figcaption {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ================= BUKU TAMU (PERUBAHAN TOTAL) ================= */
+#bukutamu {
+  padding: 80px 20px;
+  background: #0f172a; /* Menyelaraskan dengan mode gelap global */
+}
+
+.guestbook {
+  max-width: 700px;
+  margin: auto;
+  padding: 35px;
+  background: #1e293b; /* Diubah jadi gelap agar mata tidak kaget saat scrolling */
+  border: 1px solid #334155;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e2e8f0; /* Teks label jadi putih terang */
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px;
+  background: #0f172a; /* Inputan gelap */
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+}
+
+button {
+  width: 100%;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  background: #0284c7;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0369a1;
+  transform: translateY(-2px);
+}
+
+/* =============================================================== */
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: #0b0f19;
+  border-top: 1px solid #1e293b;
+}
+
+footer p {
+  margin-bottom: 10px;
+  color: #64748b;
+}
+
+footer a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: 0.3s;
+}
+
+footer a:hover {
+  color: #7dd3fc;
+}
+
+#home, #about, #profile, #gallery, #video, #bukutamu {
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Breakpoints & Cleanup */
+@media (max-width: 992px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 1.5rem;
+  }
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  #home h2 {
+    font-size: 2.7rem;
+  }
+}
